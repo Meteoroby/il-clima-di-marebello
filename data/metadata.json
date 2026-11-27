@@ -1,0 +1,71 @@
+{
+  "marebello": {
+    "count": 3053,
+    "first": "2018-07-02",
+    "last": "2026-11-24",
+    "values": {
+      "t_media": 3050,
+      "t_min": 3050,
+      "t_max": 3050,
+      "precipitazioni": 3050,
+      "umidita": 3050,
+      "vento_medio": 3050,
+      "raffica": 3050
+    },
+    "reports_expected": 101,
+    "reports_with_data": 101,
+    "reports_missing": [],
+    "issues": 4,
+    "duplicate_rows": 490,
+    "partial_days": [
+      "2024-04-20",
+      "2024-04-22",
+      "2024-05-08"
+    ],
+    "resolved_date": "2024-05-24",
+    "resolved_slot_count": 48,
+    "source": "MeteoSystem – Bagno 99 Loretta Meteoroby",
+    "retrieved": "2026-11-25"
+  },
+  "ghcn": {
+    "count": 19491,
+    "first": "1945-04-08",
+    "last": "2025-08-24",
+    "values": {
+      "t_media": 19491,
+      "t_min": 9210,
+      "t_max": 12027,
+      "precipitazioni": 14191
+    }
+  },
+  "climat": {
+    "count": 70,
+    "first": "1987-12",
+    "last": "2000-12",
+    "values": {
+      "t_media": 70,
+      "t_min": 0,
+      "t_max": 0,
+      "precipitazioni": 70
+    }
+  },
+  "ghcnm": {
+    "count": 611,
+    "first": "1951-01",
+    "last": "2025-06",
+    "excluded": 146
+  },
+  "normals_count": 84,
+  "retrieved": "2026-11-25",
+  "ghcn_quality_rejected": {
+    "PRCP": 5
+  },
+  "sync": {
+    "state": "pending",
+    "lastAttempt": null,
+    "lastValid": "2026-11-24",
+    "target": null,
+    "lastSuccess": null,
+    "message": "Archivio iniziale conservato. In attesa del primo controllo automatico GitHub Actions."
+  }
+}

@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {updateData} from './update.mjs';
+import {todayRome,reportValues,rawValues,reconcile} from './source.mjs';
+const headers=['data','t_media','t_min','t_max','precipitazioni','umidita','vento_medio','raffica','radiazione_media','pressione_media','dew_point_media','uv_max_semiorario','radiazione_picco','intensita_pioggia_max'];
+const historical='2026-11-24;8.2;5.8;9.2;0;91;1.3;16.1;28;;;;;';
+const base=headers.join(';')+'\n'+historical+'\n';
+const meta={marebello:{count:1,last:'2026-11-24'},ghcn:{count:5},sync:{state:'pending'}};
+const reportHeader=['Data','Avg Temp','Min','Ora Min','Max','Ora Max','Avg UR','Avg Rad','Pioggia','Avg Vento','Raffica','Dir Dom','ET','UV'];
+const rawHeader=['Data','Ora','Temp','Max','Min','Umidita','Dew Point','Vento Medio','Direzione','Raffica','Dir. Raffica','Pressione','Pioggia','Intensita','Rad.Sol.','UV'];
+const htmlRow=r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+const month='<div>Report Mensile di <strong>Novembre 2026</strong></div><table>'+htmlRow(reportHeader)+[25,26].map(d=>htmlRow([d,15,14,'0:00',16,'12:00',80,40,0,5,10,'W','',0])).join('')+'</table>';
+const raw=(day,n=48,temp=15)=>'<table>'+htmlRow(rawHeader)+Array.from({length:n},(_,i)=>htmlRow([day+'/11/2026',Math.floor(i/2)+':'+(i%2?'30':'00'),temp,16,14,80,11,5,'W',10,'W',1015,0,0,40,.2])).join('')+'</table>';
+function source(n26=44,temp=15){return async (url,options)=>{
+  if(url.includes('scriptarchivionoaa'))return new Response(month);
+  const day=Number(options.body.get('gg'));
+  return new Response(raw(day,day===26?n26:48,temp));
+}}
+const now=new Date('2026-11-27T06:29:00Z');
+test('27 novembre: recupera il 25, rifiuta 44/48 il 26 e distingue data e controllo',async()=>{
+  const result=await updateData(base,meta,now,source());
+  assert.equal(result.meta.sync.state,'warning');assert.equal(result.meta.sync.added,1);
+  assert.equal(result.meta.sync.lastValid,'2026-11-25');assert.equal(result.meta.sync.target,'2026-11-26');
+  assert.equal(result.meta.sync.lastAttempt,now.toISOString());assert.match(result.meta.sync.message,/44\/48/);
+  assert.ok(result.csv.includes(historical+'\n'));assert.ok(!result.csv.includes('2026-11-26;'));
+  assert.ok(result.csv.includes('2026-11-25;15;14;16;0;80;5;10;40;1015;11;0.2;40;0'));
+  assert.equal(result.meta.ghcn.count,5);assert.equal(result.meta.marebello.count,2);
+  const second=await updateData(result.csv,result.meta,now,source(48));
+  assert.equal(second.meta.sync.state,'ok');assert.equal(second.meta.sync.added,1);assert.equal(second.meta.sync.lastValid,'2026-11-26');
+  assert.equal(second.meta.marebello.count,3);assert.equal(second.meta.marebello.values.precipitazioni,3);
+  const third=await updateData(second.csv,second.meta,now,source(48));
+  assert.equal(third.meta.sync.added,0);assert.equal(third.csv,second.csv);assert.equal(third.meta.sync.checks[0].state,'verified');
+});
+test('nessuna stima, nessuna modifica delle giornate già archiviate, nessun duplicato',async()=>{
+  const good=await updateData(base,meta,now,source(48));
+  const bad=await updateData(good.csv,good.meta,now,source(48,15.5));
+  assert.equal(bad.csv,good.csv);assert.equal(bad.meta.sync.state,'warning');assert.match(bad.meta.sync.message,/non concordanti/);
+  await assert.rejects(updateData(base+historical+'\n',meta,now,source()),/Archivio non valido/);
+});
+test('controlli sul report, sulle osservazioni e sul fuso italiano',()=>{
+  assert.equal(todayRome(new Date('2026-11-26T23:05:00Z')),'2026-11-27');
+  assert.throws(()=>rawValues(raw(26,44),'2026-11-26'),/44\/48/);
+  assert.throws(()=>reportValues(month,'2026-12-25'),/titolo/);
+  assert.throws(()=>reconcile(reportValues(month,'2026-11-25'),rawValues(raw(25,48,16),'2026-11-25')),/non concordanti/);
+});
+test('prevale lo storico di base nell’archivio reale; metadati e righe sono coerenti',async()=>{
+  const csv=await readFile(new URL('../data/marebello.csv',import.meta.url),'utf8');
+  const meta=JSON.parse(await readFile(new URL('../data/metadata.json',import.meta.url),'utf8'));
+  const historical=csv.trimEnd().split('\n').filter((line,i)=>i===0||line.slice(0,10)<='2026-11-24').join('\n')+'\n';
+  const result=await updateData(historical,meta,now,source());
+  assert.ok(result.csv.startsWith(historical));assert.equal(result.meta.marebello.last,'2026-11-25');
+  assert.equal(result.meta.marebello.count,historical.trimEnd().split('\n').length);
+  assert.equal(result.meta.sync.lastValid,'2026-11-25');assert.equal(result.meta.sync.remaining,1);
+});
