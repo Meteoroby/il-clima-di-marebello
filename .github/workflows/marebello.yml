@@ -1,0 +1,65 @@
+name: Aggiorna e pubblica Meteoroby
+
+on:
+  schedule:
+    - cron: '30 7 * * *'
+      timezone: 'Europe/Rome'
+  workflow_dispatch:
+  push:
+    paths-ignore:
+      - 'README.md'
+
+concurrency:
+  group: marebello-pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verifica del motore di acquisizione
+        run: node --test scripts/update.test.mjs
+      - name: Acquisisci le giornate concluse e conserva lo storico
+        run: node scripts/update.mjs
+      - name: Salva solo i dati e i metadati meteorologici
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/marebello.csv data/metadata.json data/sync-checks.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Aggiornamento automatico archivio Marebello'
+            git push origin HEAD
+          fi
+      - name: Prepara esclusivamente i file pubblici
+        run: |
+          mkdir -p _site
+          cp index.html app.js core.js style.css .nojekyll _site/
+          cp -r data _site/data
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Pubblica l'archivio e la dashboard aggiornati
+        id: deployment
+        uses: actions/deploy-pages@v4
