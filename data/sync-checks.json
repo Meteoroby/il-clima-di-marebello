@@ -22,5 +22,29 @@
     "backfillCursor": "",
     "lastSuccess": null,
     "message": "2026-11-26 (Copertura semioraria 44/48; giornata da verificare) · 1 giornate ancora non acquisite dal 25/11/2026. · Lo storico valido è conservato."
+  },
+  {
+    "at": "2026-11-28T15:46:01.030Z",
+    "state": "warning",
+    "lastAttempt": "2026-11-28T15:46:01.030Z",
+    "lastValid": "2026-11-25",
+    "target": "2026-11-27",
+    "added": 0,
+    "checks": [
+      {
+        "day": "2026-11-26",
+        "state": "warning",
+        "note": "Copertura semioraria 44/48; giornata da verificare"
+      },
+      {
+        "day": "2026-11-27",
+        "state": "warning",
+        "note": "Report giornaliero assente o non valido"
+      }
+    ],
+    "remaining": 2,
+    "backfillCursor": "",
+    "lastSuccess": null,
+    "message": "2026-11-26 (Copertura semioraria 44/48; giornata da verificare); 2026-11-27 (Report giornaliero assente o non valido) · 2 giornate ancora non acquisite dal 25/11/2026. · Lo storico valido è conservato."
   }
 ]
