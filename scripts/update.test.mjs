@@ -38,6 +38,11 @@ test('nessuna stima, nessuna modifica delle giornate già archiviate, nessun dup
   assert.equal(bad.csv,good.csv);assert.equal(bad.meta.sync.state,'warning');assert.match(bad.meta.sync.message,/non concordanti/);
   await assert.rejects(updateData(base+historical+'\n',meta,now,source()),/Archivio non valido/);
 });
+test('l’archivio semiorario precede ogni report mensile',async()=>{
+  const order=[],fetcher=source(48);
+  await updateData(base,meta,now,async(url,opts)=>{order.push(url.includes('scriptarchivionoaa')?'report':'archive');return fetcher(url,opts)});
+  assert.deepEqual(order,['archive','report','archive','report']);
+});
 test('controlli sul report, sulle osservazioni e sul fuso italiano',()=>{
   assert.equal(todayRome(new Date('2026-11-26T23:05:00Z')),'2026-11-27');
   assert.throws(()=>rawValues(raw(26,44),'2026-11-26'),/44\/48/);

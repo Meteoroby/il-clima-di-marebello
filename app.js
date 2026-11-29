@@ -476,3 +476,24 @@ if(failed.length)message('Alcune fonti non sono state caricate. '+failed.map(r=>
 state.sourceId=state.builtins.marebello?'marebello':Object.keys(state.builtins)[0]??'local';
 refreshMetadata();
 refreshSources(true,true);
+// Refresh the archive after a Dock or smartphone web app resumes.
+let resumeCheck=Date.now(),resumeBusy=false;
+async function refreshOnResume(){
+  if(document.hidden||resumeBusy||Date.now()-resumeCheck<300000)return;
+  resumeBusy=true;resumeCheck=Date.now();
+  try{
+    const before=state.builtinMeta,meta=JSON.parse(await fetchText('metadata.json'));
+    if(!state.builtins.marebello||meta.marebello?.last!==before?.marebello?.last||meta.marebello?.count!==before?.marebello?.count){
+      const oldEnd=bounds(state.builtins.marebello)?.end,follow=state.sourceId==='marebello'&&$('end').value===oldEnd;
+      state.builtins.marebello=parseCSV(await fetchText('marebello.csv'),'obs',CATALOG.marebello.label);
+      if(follow){$('end').max=bounds(state.builtins.marebello).end;$('end').value=bounds(state.builtins.marebello).end;}
+      refreshSources(false,false);
+    }
+    state.builtinMeta=meta;refreshMetadata();
+  }catch(e){set('sync-state','Riconnessione necessaria');$('sync-state').classList.add('warning');set('sync-note','Impossibile verificare nuove acquisizioni. I dati già aperti possono non essere aggiornati; riprova quando la connessione è disponibile.');}
+  finally{resumeBusy=false}
+}
+window.addEventListener('focus',refreshOnResume);
+window.addEventListener('pageshow',refreshOnResume);
+document.addEventListener('visibilitychange',refreshOnResume);
+setInterval(refreshOnResume,300000);

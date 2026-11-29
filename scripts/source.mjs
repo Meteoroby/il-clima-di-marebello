@@ -60,11 +60,11 @@ async function sourceFetch(url,options={},fetcher=fetch){
   if(!response.ok)throw Error('Sorgente HTTP '+response.status);
   const data=await response.text();if(data.length>2e6)throw Error('Dimensione risposta inattesa');return data;
 }
-export async function fetchDay(day,cache,fetcher=fetch){
+export async function fetchDay(day,fetcher=fetch){
   const [y,m,d]=day.split('-'),month=m+'-'+y;
-  if(!cache.has(month))cache.set(month,sourceFetch(BASE_URL+'scriptarchivionoaa.php?mesi='+month,{},fetcher));
-  const candidates=reportValues(await cache.get(month),day);
+  // Retrieve the half-hourly archive before reading the monthly report.
   const form=new URLSearchParams({gg2:d,mm2:m,aa2:y,gg:d,mm:m,aa:y,OK:'Vai'});
   const raw=rawValues(await sourceFetch(BASE_URL+'scriptarchivio.php',{method:'POST',body:form,headers:{'Content-Type':'application/x-www-form-urlencoded'}},fetcher),day);
+  const candidates=reportValues(await sourceFetch(BASE_URL+'scriptarchivionoaa.php?mesi='+month,{headers:{'Cache-Control':'no-cache'}},fetcher),day);
   return reconcile(candidates,raw);
 }

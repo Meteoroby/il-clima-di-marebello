@@ -30,10 +30,10 @@ export async function updateData(csv,meta,now=new Date(),fetcher=fetch){
   const old=missing.filter(d=>d<recent),cursor=meta.sync?.backfillCursor??'';
   const rotated=[...old.filter(d=>d>cursor),...old.filter(d=>d<=cursor)],batch=rotated.slice(0,7);
   for(const d of batch)dateSet.add(d);
-  const targets=[...dateSet].sort(),cache=new Map(),checks=[];
+  const targets=[...dateSet].sort(),checks=[];
   for(const day of targets){
     try{
-      const row=await fetchDay(day,cache,fetcher),previous=records.get(day);
+      const row=await fetchDay(day,fetcher),previous=records.get(day);
       if(previous){
         if(CORE.some(k=>previous.row[k]!==row[k]))throw Error('Valore pubblicato variato rispetto all’archivio; revisione manuale necessaria');
         checks.push({day,state:'verified',note:'Dati già presenti, verificati senza duplicazione'});
