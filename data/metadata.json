@@ -68,9 +68,9 @@
   },
   "sync": {
     "state": "warning",
-    "lastAttempt": "2026-11-28T15:46:01.030Z",
+    "lastAttempt": "2026-11-29T12:07:34.437Z",
     "lastValid": "2026-11-25",
-    "target": "2026-11-27",
+    "target": "2026-11-28",
     "added": 0,
     "checks": [
       {
@@ -81,12 +81,17 @@
       {
         "day": "2026-11-27",
         "state": "warning",
-        "note": "Report giornaliero assente o non valido"
+        "note": "Copertura semioraria 0/48; giornata da verificare"
+      },
+      {
+        "day": "2026-11-28",
+        "state": "warning",
+        "note": "Copertura semioraria 0/48; giornata da verificare"
       }
     ],
-    "remaining": 2,
+    "remaining": 3,
     "backfillCursor": "",
     "lastSuccess": null,
-    "message": "2026-11-26 (Copertura semioraria 44/48; giornata da verificare); 2026-11-27 (Report giornaliero assente o non valido) · 2 giornate ancora non acquisite dal 25/11/2026. · Lo storico valido è conservato."
+    "message": "2026-11-26 (Copertura semioraria 44/48; giornata da verificare); 2026-11-27 (Copertura semioraria 0/48; giornata da verificare); 2026-11-28 (Copertura semioraria 0/48; giornata da verificare) · 3 giornate ancora non acquisite dal 25/11/2026. · Lo storico valido è conservato."
   }
 }
