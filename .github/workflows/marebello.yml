@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '30 7 * * *'
       timezone: 'Europe/Rome'
+    - cron: '30 12 * * *'
+      timezone: 'Europe/Rome'
+    - cron: '30 17 * * *'
+      timezone: 'Europe/Rome'
   workflow_dispatch:
   push:
     paths-ignore:

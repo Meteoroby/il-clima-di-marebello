@@ -1,22 +1,22 @@
 {
   "marebello": {
-    "count": 3056,
+    "count": 3057,
     "first": "2018-07-02",
     "last": "2026-11-28",
     "values": {
-      "t_media": 3053,
-      "t_min": 3053,
-      "t_max": 3053,
-      "precipitazioni": 3053,
-      "umidita": 3053,
-      "vento_medio": 3053,
-      "raffica": 3053,
-      "radiazione_media": 3053,
-      "pressione_media": 3,
-      "dew_point_media": 3,
-      "uv_max_semiorario": 3,
-      "radiazione_picco": 3,
-      "intensita_pioggia_max": 3
+      "t_media": 3054,
+      "t_min": 3054,
+      "t_max": 3054,
+      "precipitazioni": 3054,
+      "umidita": 3054,
+      "vento_medio": 3054,
+      "raffica": 3054,
+      "radiazione_media": 3054,
+      "pressione_media": 4,
+      "dew_point_media": 4,
+      "uv_max_semiorario": 4,
+      "radiazione_picco": 4,
+      "intensita_pioggia_max": 4
     },
     "reports_expected": 101,
     "reports_with_data": 101,
@@ -67,31 +67,27 @@
     "PRCP": 5
   },
   "sync": {
-    "state": "warning",
-    "lastAttempt": "2026-11-29T15:47:33.913Z",
+    "state": "ok",
+    "lastAttempt": "2026-11-29T17:07:58.388Z",
     "lastValid": "2026-11-28",
     "target": "2026-11-28",
-    "added": 2,
+    "lagDays": 0,
+    "added": 1,
     "checks": [
       {
-        "day": "2026-11-26",
+        "day": "2026-11-27",
         "state": "added",
         "note": "Report e 48 campioni semiorari concordanti"
-      },
-      {
-        "day": "2026-11-27",
-        "state": "warning",
-        "note": "Report e archivio semiorario non concordanti in modo univoco"
       },
       {
         "day": "2026-11-28",
-        "state": "added",
-        "note": "Report e 48 campioni semiorari concordanti"
+        "state": "verified",
+        "note": "Dati già presenti, verificati senza duplicazione"
       }
     ],
-    "remaining": 1,
+    "remaining": 0,
     "backfillCursor": "",
-    "lastSuccess": null,
-    "message": "2026-11-27 (Report e archivio semiorario non concordanti in modo univoco) · 1 giornate ancora non acquisite dal 25/11/2026. · Lo storico valido è conservato."
+    "lastSuccess": "2026-11-29T17:07:58.388Z",
+    "message": "1 nuova giornata verificata e archiviata."
   }
 }

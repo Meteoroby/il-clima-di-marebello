@@ -31,11 +31,17 @@ export function reportValues(html,date){
 export function rawValues(html,date){
   const t=rows(html),h=t.find(r=>r[0]==='Data'&&r[1]==='Ora'&&['Temp','Max','Min','Umidita','Vento Medio','Raffica','Pioggia'].every(k=>r.includes(k)));
   if(!h)throw Error('Intestazione archivio semiorario non riconosciuta');
-  const [Y,M,D]=date.split('-').map(Number),slots=new Map();
+  const [Y,M,D]=date.split('-').map(Number),following=next(date,1),slots=new Map();
+  // MeteoSystem timestamps intervals at their END: the NOAA day D runs
+  // from 00:30 on D through 00:00 on D+1, not 00:00–23:30 on D.
   for(const row of t){
     const dt=row[0]?.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/),tm=row[1]?.match(/^(\d{1,2}):(00|30)$/);
-    if(!dt||+dt[1]!==D||+dt[2]!==M||+dt[3]!==Y||!tm||+tm[1]>23||row.length!==h.length)continue;
-    const key=(+tm[1])*2+(tm[2]==='30'?1:0),prior=slots.get(key);
+    if(!dt||!tm||+tm[1]>23||row.length!==h.length)continue;
+    const rowDate=dt[3]+'-'+dt[2].padStart(2,'0')+'-'+dt[1].padStart(2,'0');
+    const slot=(+tm[1])*2+(tm[2]==='30'?1:0);
+    const key=rowDate===date&&slot>0?slot:rowDate===following&&slot===0?48:null;
+    if(key===null)continue;
+    const prior=slots.get(key);
     if(prior&&prior.join('|')!==row.join('|'))throw Error('Rilevazioni semiorarie duplicate discordanti');
     slots.set(key,row);
   }
@@ -62,9 +68,13 @@ async function sourceFetch(url,options={},fetcher=fetch){
 }
 export async function fetchDay(day,fetcher=fetch){
   const [y,m,d]=day.split('-'),month=m+'-'+y;
-  // Retrieve the half-hourly archive before reading the monthly report.
-  const form=new URLSearchParams({gg2:d,mm2:m,aa2:y,gg:d,mm:m,aa:y,OK:'Vai'});
-  const raw=rawValues(await sourceFetch(BASE_URL+'scriptarchivio.php',{method:'POST',body:form,headers:{'Content-Type':'application/x-www-form-urlencoded'}},fetcher),day);
-  const candidates=reportValues(await sourceFetch(BASE_URL+'scriptarchivionoaa.php?mesi='+month,{headers:{'Cache-Control':'no-cache'}},fetcher),day);
+  // Mirror the public archive form (two-digit years), using an inclusive
+  // three-day range; it also returns midnight following the end date.
+  // This retrieves the datalogger archive before the NOAA report is read.
+  const [sy,sm,sd]=next(day,-2).split('-');
+  const form=new URLSearchParams({gg2:sd,mm2:sm,aa2:sy.slice(-2),gg:d,mm:m,aa:y.slice(-2),OK:'Vai'});
+  const headers={'Cache-Control':'no-cache','Pragma':'no-cache'};
+  const raw=rawValues(await sourceFetch(BASE_URL+'scriptarchivio.php',{method:'POST',body:form,headers:{...headers,'Content-Type':'application/x-www-form-urlencoded'}},fetcher),day);
+  const candidates=reportValues(await sourceFetch(BASE_URL+'scriptarchivionoaa.php?mesi='+month,{headers},fetcher),day);
   return reconcile(candidates,raw);
 }

@@ -456,7 +456,9 @@ function refreshMetadata(){
   const stale=attempt&&parts.hour>='09'&&(!sync.target||sync.target<yesterday),inconsistent=latest&&sync?.lastValid&&latest!==sync.lastValid;
   set('sync-last',formatDate(latest));
   set('sync-check',attempt&&!Number.isNaN(attempt.valueOf())?attempt.toLocaleString('it-IT',{timeZone:'Europe/Rome',dateStyle:'short',timeStyle:'short'}):'—');
-  set('sync-state',inconsistent?'Dati da riallineare':stale?'Controllo in ritardo':sync?.state==='ok'?'Controllo riuscito':sync?.state==='warning'?'Verifica necessaria':'In attesa del primo controllo');
+  const pending=Number.isInteger(sync?.remaining)?sync.remaining:0;
+  const warning=latest&&sync?.target===latest&&pending>0?pending+(pending===1?' giornata da recuperare':' giornate da recuperare'):latest&&sync?.target>latest?'Acquisizione in ritardo':'Verifica necessaria';
+  set('sync-state',inconsistent?'Dati da riallineare':stale?'Controllo in ritardo':sync?.state==='ok'?'Controllo riuscito':sync?.state==='warning'?warning:'In attesa del primo controllo');
   $('sync-state').classList.toggle('warning',!latest||!!stale||!!inconsistent||sync?.state!=='ok');
   set('sync-note',inconsistent?'CSV e metadati non allineati: ricaricare la pagina.':(sync?.target?'Giornata obiettivo: '+formatDate(sync.target)+'. ':'')+(sync?.message??'Stato dell’acquisizione non disponibile.')+(stale?' Attenzione: l’ultimo controllo è in ritardo rispetto alla programmazione.':''));
 }
