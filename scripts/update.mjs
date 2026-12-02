@@ -1,6 +1,7 @@
 import {readFile,writeFile,rename} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
 import {CORE,todayRome,next,fetchDay} from './source.mjs';
 
 // All dates up to this boundary belong to the curated, immutable archive.
@@ -55,14 +56,26 @@ export async function updateData(csv,meta,now=new Date(),fetcher=fetch){
 }
 
 async function atomic(path,data){const temp=path+'.tmp';await writeFile(temp,data,'utf8');await rename(temp,path)}
+// Publish one indivisible public snapshot. The reserve site consumes only
+// this bundle, not a second acquisition from MeteoSystem.
+export function archiveBundle(csv,metadata,html){
+  const release=html.match(/<strong\b[^>]*\bid="app-release"[^>]*>(V\d+\.\d+\.\d+)<\/strong>/)?.[1];
+  if(!release)throw Error('Release visibile mancante nell’intestazione');
+  return {schema:1,release,sha256:createHash('sha256').update(csv,'utf8').digest('hex'),csv,metadata:{...metadata,release}};
+}
 async function main(){
   const archive=resolve(ROOT,'data/marebello.csv'),metadata=resolve(ROOT,'data/metadata.json'),log=resolve(ROOT,'data/sync-checks.json');
   const csv=await readFile(archive,'utf8'),meta=JSON.parse(await readFile(metadata,'utf8'));
   const history=JSON.parse(await readFile(log,'utf8'));
   const result=await updateData(csv,meta);
+  const bundle=archiveBundle(result.csv,result.meta,await readFile(resolve(ROOT,'index.html'),'utf8'));
+  result.meta=bundle.metadata;
   await atomic(archive,result.csv);
   await atomic(metadata,JSON.stringify(result.meta,null,2)+'\n');
   await atomic(log,JSON.stringify([...history,{at:result.meta.sync.lastAttempt,...result.meta.sync}].slice(-60),null,2)+'\n');
+  // Generated output only: Actions copies data/ into its Pages artifact, but
+  // commits only the canonical CSV/metadata/log. No duplicate tracked archive.
+  await atomic(resolve(ROOT,'data/archive-bundle.json'),JSON.stringify(bundle)+'\n');
   console.log(JSON.stringify(result.meta.sync,null,2));
   if(result.meta.sync.state==='warning')console.warn('::warning::Acquisizione parziale: verificare data/metadata.json e data/sync-checks.json');
 }

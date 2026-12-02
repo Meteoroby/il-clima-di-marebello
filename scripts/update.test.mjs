@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {updateData} from './update.mjs';
+import {updateData,archiveBundle} from './update.mjs';
+import {createHash} from 'node:crypto';
 import {todayRome,reportValues,rawValues,reconcile,fetchDay,next} from './source.mjs';
 const headers=['data','t_media','t_min','t_max','precipitazioni','umidita','vento_medio','raffica','radiazione_media','pressione_media','dew_point_media','uv_max_semiorario','radiazione_picco','intensita_pioggia_max'];
 const historical='2026-11-24;8.2;5.8;9.2;0;91;1.3;16.1;28;;;;;';
@@ -19,6 +20,15 @@ function source(n26=44,temp=15){return async (url,options)=>{
   return new Response(raw(day,day===26?n26:48,temp));
 }}
 const now=new Date('2026-11-27T06:29:00Z');
+test('snapshot canonico atomico: CSV, metadati, checksum e release visibile',async()=>{
+  const updated=await updateData(base,meta,now,source());
+  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const b=archiveBundle(updated.csv,updated.meta,html);
+  assert.equal(b.schema,1);assert.equal(b.release,b.metadata.release);assert.ok(html.includes('>'+b.release+'</strong>'));
+  assert.equal(b.sha256,createHash('sha256').update(updated.csv).digest('hex'));
+  assert.equal(b.csv,updated.csv);assert.equal(b.metadata.sync.lastValid,'2026-11-25');
+  assert.throws(()=>archiveBundle(updated.csv,updated.meta,'<html/>'),/Release visibile/);
+});
 test('27 novembre: recupera il 25, rifiuta 44/48 il 26 e distingue data e controllo',async()=>{
   const result=await updateData(base,meta,now,source());
   assert.equal(result.meta.sync.state,'warning');assert.equal(result.meta.sync.added,1);

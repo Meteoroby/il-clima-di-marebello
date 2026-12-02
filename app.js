@@ -436,6 +436,17 @@ async function fetchText(file){
   if(!response.ok)throw Error(file+': '+response.status);
   return response.text();
 }
+async function fetchArchive(){
+  try{
+    const b=JSON.parse(await fetchText('archive-bundle.json'));
+    if(b.schema!==1||typeof b.csv!=='string'||!b.metadata?.marebello)throw Error('Snapshot non valido');
+    return b;
+  }catch(e){
+    // Compatibility with a local checkout before generating the Pages artifact.
+    const [csv,metadata]=await Promise.all([fetchText('marebello.csv'),fetchText('metadata.json').then(JSON.parse)]);
+    return {csv,metadata};
+  }
+}
 function refreshMetadata(){
   const meta=state.builtinMeta;
   for(const id of ['marebello','ghcn','ghcnm','climat']){
@@ -463,11 +474,11 @@ function refreshMetadata(){
   set('sync-note',inconsistent?'CSV e metadati non allineati: ricaricare la pagina.':(sync?.target?'Giornata obiettivo: '+formatDate(sync.target)+'. ':'')+(sync?.message??'Stato dell’acquisizione non disponibile.')+(stale?' Attenzione: l’ultimo controllo è in ritardo rispetto alla programmazione.':''));
 }
 set('summary','Caricamento delle osservazioni pubblicate…');
-const downloads=Object.entries(CATALOG).filter(([,s])=>s.file).map(async ([id,s])=>{
+const downloads=Object.entries(CATALOG).filter(([id,s])=>id!=='marebello'&&s.file).map(async ([id,s])=>{
   state.builtins[id]=parseCSV(await fetchText(s.file),'obs',s.label);
 });
 downloads.push((async()=>{state.builtinNorm=parseCSV(await fetchText('climatologie.csv'),'norm','Riferimenti ufficiali')})());
-downloads.push((async()=>{state.builtinMeta=JSON.parse(await fetchText('metadata.json'))})());
+downloads.push((async()=>{const b=await fetchArchive();state.builtins.marebello=parseCSV(b.csv,'obs',CATALOG.marebello.label);state.builtinMeta=b.metadata})());
 const local=(async()=>{try{
   state.db=await dbOpen();
   [state.localObs,state.localNorm]=await Promise.all([dbGet('obs'),dbGet('norm')]);
@@ -484,10 +495,10 @@ async function refreshOnResume(){
   if(document.hidden||resumeBusy||Date.now()-resumeCheck<300000)return;
   resumeBusy=true;resumeCheck=Date.now();
   try{
-    const before=state.builtinMeta,meta=JSON.parse(await fetchText('metadata.json'));
+    const before=state.builtinMeta,b=await fetchArchive(),meta=b.metadata;
     if(!state.builtins.marebello||meta.marebello?.last!==before?.marebello?.last||meta.marebello?.count!==before?.marebello?.count){
       const oldEnd=bounds(state.builtins.marebello)?.end,follow=state.sourceId==='marebello'&&$('end').value===oldEnd;
-      state.builtins.marebello=parseCSV(await fetchText('marebello.csv'),'obs',CATALOG.marebello.label);
+      state.builtins.marebello=parseCSV(b.csv,'obs',CATALOG.marebello.label);
       if(follow){$('end').max=bounds(state.builtins.marebello).end;$('end').value=bounds(state.builtins.marebello).end;}
       refreshSources(false,false);
     }
