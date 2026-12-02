@@ -68,11 +68,12 @@ async function sourceFetch(url,options={},fetcher=fetch){
 }
 export async function fetchDay(day,fetcher=fetch){
   const [y,m,d]=day.split('-'),month=m+'-'+y;
-  // Mirror the public archive form (two-digit years), using an inclusive
-  // three-day range; it also returns midnight following the end date.
-  // This retrieves the datalogger archive before the NOAA report is read.
-  const [sy,sm,sd]=next(day,-2).split('-');
-  const form=new URLSearchParams({gg2:sd,mm2:sm,aa2:sy.slice(-2),gg:d,mm:m,aa:y.slice(-2),OK:'Vai'});
+  // Query an explicit three-calendar-day window D-1 through D+1. The source
+  // may stop at 23:30 on the requested end date, especially at month/year
+  // boundaries. D+1 00:00 must be retrieved as a real observation of day D.
+  const [sy,sm,sd]=next(day,-1).split('-');
+  const [ey,em,ed]=next(day,1).split('-');
+  const form=new URLSearchParams({gg2:sd,mm2:sm,aa2:sy.slice(-2),gg:ed,mm:em,aa:ey.slice(-2),OK:'Vai'});
   const headers={'Cache-Control':'no-cache','Pragma':'no-cache'};
   const raw=rawValues(await sourceFetch(BASE_URL+'scriptarchivio.php',{method:'POST',body:form,headers:{...headers,'Content-Type':'application/x-www-form-urlencoded'}},fetcher),day);
   const candidates=reportValues(await sourceFetch(BASE_URL+'scriptarchivionoaa.php?mesi='+month,{headers},fetcher),day);
