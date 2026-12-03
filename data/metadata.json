@@ -1,22 +1,22 @@
 {
   "marebello": {
-    "count": 3059,
+    "count": 3061,
     "first": "2018-07-02",
-    "last": "2026-11-30",
+    "last": "2026-12-02",
     "values": {
-      "t_media": 3056,
-      "t_min": 3056,
-      "t_max": 3056,
-      "precipitazioni": 3056,
-      "umidita": 3056,
-      "vento_medio": 3056,
-      "raffica": 3056,
-      "radiazione_media": 3056,
-      "pressione_media": 6,
-      "dew_point_media": 6,
-      "uv_max_semiorario": 6,
-      "radiazione_picco": 6,
-      "intensita_pioggia_max": 6
+      "t_media": 3058,
+      "t_min": 3058,
+      "t_max": 3058,
+      "precipitazioni": 3058,
+      "umidita": 3058,
+      "vento_medio": 3058,
+      "raffica": 3058,
+      "radiazione_media": 3058,
+      "pressione_media": 8,
+      "dew_point_media": 8,
+      "uv_max_semiorario": 8,
+      "radiazione_picco": 8,
+      "intensita_pioggia_max": 8
     },
     "reports_expected": 101,
     "reports_with_data": 101,
@@ -67,28 +67,28 @@
     "PRCP": 5
   },
   "sync": {
-    "state": "warning",
-    "lastAttempt": "2026-12-03T08:03:27.737Z",
-    "lastValid": "2026-11-30",
+    "state": "ok",
+    "lastAttempt": "2026-12-03T09:35:06.685Z",
+    "lastValid": "2026-12-02",
     "target": "2026-12-02",
-    "lagDays": 2,
-    "added": 0,
+    "lagDays": 0,
+    "added": 2,
     "checks": [
       {
         "day": "2026-12-01",
-        "state": "warning",
-        "note": "Copertura semioraria 38/48; giornata da verificare"
+        "state": "added",
+        "note": "Report e 48 campioni semiorari concordanti"
       },
       {
         "day": "2026-12-02",
-        "state": "warning",
-        "note": "Copertura semioraria 0/48; giornata da verificare"
+        "state": "added",
+        "note": "Report e 48 campioni semiorari concordanti"
       }
     ],
-    "remaining": 2,
+    "remaining": 0,
     "backfillCursor": "",
-    "lastSuccess": "2026-11-30T19:39:38.061Z",
-    "message": "Archivio in ritardo di 2 giorni. · 2 giornate ancora non acquisite dal 25/11/2026. · 2026-12-01 (Copertura semioraria 38/48; giornata da verificare); 2026-12-02 (Copertura semioraria 0/48; giornata da verificare) · Lo storico valido è conservato."
+    "lastSuccess": "2026-12-03T09:35:06.685Z",
+    "message": "2 nuove giornate verificate e archiviate."
   },
   "release": "V1.0.3"
 }
