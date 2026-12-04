@@ -514,5 +514,25 @@
     "backfillCursor": "",
     "lastSuccess": "2026-12-04T13:41:54.162Z",
     "message": "1 nuova giornata verificata e archiviata."
+  },
+  {
+    "at": "2026-12-04T13:43:54.241Z",
+    "state": "ok",
+    "lastAttempt": "2026-12-04T13:43:54.241Z",
+    "lastValid": "2026-12-03",
+    "target": "2026-12-03",
+    "lagDays": 0,
+    "added": 0,
+    "checks": [
+      {
+        "day": "2026-12-03",
+        "state": "verified",
+        "note": "Dati già presenti, verificati senza duplicazione"
+      }
+    ],
+    "remaining": 0,
+    "backfillCursor": "",
+    "lastSuccess": "2026-12-04T13:43:54.241Z",
+    "message": "Ultimo giorno concluso verificato; nessun duplicato."
   }
 ]
