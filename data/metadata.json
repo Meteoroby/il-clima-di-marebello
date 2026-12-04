@@ -68,7 +68,7 @@
   },
   "sync": {
     "state": "ok",
-    "lastAttempt": "2026-12-04T15:14:44.570Z",
+    "lastAttempt": "2026-12-04T19:51:38.306Z",
     "lastValid": "2026-12-03",
     "target": "2026-12-03",
     "lagDays": 0,
@@ -82,7 +82,7 @@
     ],
     "remaining": 0,
     "backfillCursor": "",
-    "lastSuccess": "2026-12-04T15:14:44.570Z",
+    "lastSuccess": "2026-12-04T19:51:38.306Z",
     "message": "Ultimo giorno concluso verificato; nessun duplicato."
   },
   "release": "V1.0.3"
