@@ -2,11 +2,11 @@ name: Aggiorna e pubblica Meteoroby
 
 on:
   schedule:
-    - cron: '30 7 * * *'
+    - cron: '37 7 * * *'
       timezone: 'Europe/Rome'
-    - cron: '30 12 * * *'
+    - cron: '37 12 * * *'
       timezone: 'Europe/Rome'
-    - cron: '30 17 * * *'
+    - cron: '37 17 * * *'
       timezone: 'Europe/Rome'
   workflow_dispatch:
   push:
