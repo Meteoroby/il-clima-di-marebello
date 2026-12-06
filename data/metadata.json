@@ -1,22 +1,22 @@
 {
   "marebello": {
-    "count": 3063,
+    "count": 3064,
     "first": "2018-07-02",
-    "last": "2026-12-04",
+    "last": "2026-12-05",
     "values": {
-      "t_media": 3060,
-      "t_min": 3060,
-      "t_max": 3060,
-      "precipitazioni": 3060,
-      "umidita": 3060,
-      "vento_medio": 3060,
-      "raffica": 3060,
-      "radiazione_media": 3060,
-      "pressione_media": 10,
-      "dew_point_media": 10,
-      "uv_max_semiorario": 10,
-      "radiazione_picco": 10,
-      "intensita_pioggia_max": 10
+      "t_media": 3061,
+      "t_min": 3061,
+      "t_max": 3061,
+      "precipitazioni": 3061,
+      "umidita": 3061,
+      "vento_medio": 3061,
+      "raffica": 3061,
+      "radiazione_media": 3061,
+      "pressione_media": 11,
+      "dew_point_media": 11,
+      "uv_max_semiorario": 11,
+      "radiazione_picco": 11,
+      "intensita_pioggia_max": 11
     },
     "reports_expected": 101,
     "reports_with_data": 101,
@@ -68,22 +68,22 @@
   },
   "sync": {
     "state": "ok",
-    "lastAttempt": "2026-12-05T22:47:30.994Z",
-    "lastValid": "2026-12-04",
-    "target": "2026-12-04",
+    "lastAttempt": "2026-12-06T15:56:11.449Z",
+    "lastValid": "2026-12-05",
+    "target": "2026-12-05",
     "lagDays": 0,
-    "added": 0,
+    "added": 1,
     "checks": [
       {
-        "day": "2026-12-04",
-        "state": "verified",
-        "note": "Dati già presenti, verificati senza duplicazione"
+        "day": "2026-12-05",
+        "state": "added",
+        "note": "Report e 48 campioni semiorari concordanti"
       }
     ],
     "remaining": 0,
     "backfillCursor": "",
-    "lastSuccess": "2026-12-05T22:47:30.994Z",
-    "message": "Ultimo giorno concluso verificato; nessun duplicato."
+    "lastSuccess": "2026-12-06T15:56:11.449Z",
+    "message": "1 nuova giornata verificata e archiviata."
   },
   "release": "V1.0.3"
 }
