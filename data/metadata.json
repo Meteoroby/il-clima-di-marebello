@@ -68,7 +68,7 @@
   },
   "sync": {
     "state": "warning",
-    "lastAttempt": "2026-12-11T04:42:41.263Z",
+    "lastAttempt": "2026-12-11T08:11:20.961Z",
     "lastValid": "2026-12-08",
     "target": "2026-12-10",
     "lagDays": 2,
