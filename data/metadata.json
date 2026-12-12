@@ -68,22 +68,12 @@
   },
   "sync": {
     "state": "warning",
-    "lastAttempt": "2026-12-11T23:53:51.895Z",
+    "lastAttempt": "2026-12-12T04:29:03.445Z",
     "lastValid": "2026-12-10",
     "target": "2026-12-11",
     "lagDays": 1,
-    "added": 2,
+    "added": 0,
     "checks": [
-      {
-        "day": "2026-12-09",
-        "state": "added",
-        "note": "Report e 48 campioni semiorari concordanti"
-      },
-      {
-        "day": "2026-12-10",
-        "state": "added",
-        "note": "Report e 48 campioni semiorari concordanti"
-      },
       {
         "day": "2026-12-11",
         "state": "warning",
