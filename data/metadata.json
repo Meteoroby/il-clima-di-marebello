@@ -1,22 +1,22 @@
 {
   "marebello": {
-    "count": 3071,
+    "count": 3072,
     "first": "2018-07-02",
-    "last": "2026-12-12",
+    "last": "2026-12-13",
     "values": {
-      "t_media": 3068,
-      "t_min": 3068,
-      "t_max": 3068,
-      "precipitazioni": 3068,
-      "umidita": 3068,
-      "vento_medio": 3068,
-      "raffica": 3068,
-      "radiazione_media": 3068,
-      "pressione_media": 18,
-      "dew_point_media": 18,
-      "uv_max_semiorario": 18,
-      "radiazione_picco": 18,
-      "intensita_pioggia_max": 18
+      "t_media": 3069,
+      "t_min": 3069,
+      "t_max": 3069,
+      "precipitazioni": 3069,
+      "umidita": 3069,
+      "vento_medio": 3069,
+      "raffica": 3069,
+      "radiazione_media": 3069,
+      "pressione_media": 19,
+      "dew_point_media": 19,
+      "uv_max_semiorario": 19,
+      "radiazione_picco": 19,
+      "intensita_pioggia_max": 19
     },
     "reports_expected": 101,
     "reports_with_data": 101,
@@ -67,23 +67,23 @@
     "PRCP": 5
   },
   "sync": {
-    "state": "warning",
-    "lastAttempt": "2026-12-14T02:38:34.231Z",
-    "lastValid": "2026-12-12",
+    "state": "ok",
+    "lastAttempt": "2026-12-14T06:42:20.767Z",
+    "lastValid": "2026-12-13",
     "target": "2026-12-13",
-    "lagDays": 1,
-    "added": 0,
+    "lagDays": 0,
+    "added": 1,
     "checks": [
       {
         "day": "2026-12-13",
-        "state": "warning",
-        "note": "Copertura semioraria 37/48; giornata da verificare"
+        "state": "added",
+        "note": "Report e 48 campioni semiorari concordanti"
       }
     ],
-    "remaining": 1,
+    "remaining": 0,
     "backfillCursor": "",
-    "lastSuccess": "2026-12-13T22:12:27.222Z",
-    "message": "Archivio in ritardo di 1 giorno. · 1 giornata ancora non acquisita dal 25/11/2026. · 2026-12-13 (Copertura semioraria 37/48; giornata da verificare) · Lo storico valido è conservato."
+    "lastSuccess": "2026-12-14T06:42:20.767Z",
+    "message": "1 nuova giornata verificata e archiviata."
   },
   "release": "V1.0.3"
 }
