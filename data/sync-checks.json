@@ -1239,5 +1239,25 @@
     "backfillCursor": "",
     "lastSuccess": "2026-12-14T06:42:20.767Z",
     "message": "Archivio in ritardo di 1 giorno. · 1 giornata ancora non acquisita dal 25/11/2026. · 2026-12-14 (Copertura semioraria 13/48; giornata da verificare) · Lo storico valido è conservato."
+  },
+  {
+    "at": "2026-12-15T12:57:44.473Z",
+    "state": "warning",
+    "lastAttempt": "2026-12-15T12:57:44.473Z",
+    "lastValid": "2026-12-13",
+    "target": "2026-12-14",
+    "lagDays": 1,
+    "added": 0,
+    "checks": [
+      {
+        "day": "2026-12-14",
+        "state": "warning",
+        "note": "Copertura semioraria 13/48; giornata da verificare"
+      }
+    ],
+    "remaining": 1,
+    "backfillCursor": "",
+    "lastSuccess": "2026-12-14T06:42:20.767Z",
+    "message": "Archivio in ritardo di 1 giorno. · 1 giornata ancora non acquisita dal 25/11/2026. · 2026-12-14 (Copertura semioraria 13/48; giornata da verificare) · Lo storico valido è conservato."
   }
 ]
