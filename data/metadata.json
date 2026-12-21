@@ -67,23 +67,23 @@
     "PRCP": 5
   },
   "sync": {
-    "state": "ok",
-    "lastAttempt": "2026-12-21T20:25:24.945Z",
+    "state": "warning",
+    "lastAttempt": "2026-12-21T23:13:42.624Z",
     "lastValid": "2026-12-20",
-    "target": "2026-12-20",
-    "lagDays": 0,
+    "target": "2026-12-21",
+    "lagDays": 1,
     "added": 0,
     "checks": [
       {
-        "day": "2026-12-20",
-        "state": "verified",
-        "note": "Dati già presenti, verificati senza duplicazione"
+        "day": "2026-12-21",
+        "state": "warning",
+        "note": "Copertura semioraria 42/48; giornata da verificare"
       }
     ],
-    "remaining": 0,
+    "remaining": 1,
     "backfillCursor": "",
     "lastSuccess": "2026-12-21T20:25:24.945Z",
-    "message": "Ultimo giorno concluso verificato; nessun duplicato."
+    "message": "Archivio in ritardo di 1 giorno. · 1 giornata ancora non acquisita dal 25/11/2026. · 2026-12-21 (Copertura semioraria 42/48; giornata da verificare) · Lo storico valido è conservato."
   },
   "release": "V1.0.3"
 }
