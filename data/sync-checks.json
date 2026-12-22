@@ -1,25 +1,5 @@
 [
   {
-    "at": "2026-12-03T13:46:37.841Z",
-    "state": "ok",
-    "lastAttempt": "2026-12-03T13:46:37.841Z",
-    "lastValid": "2026-12-02",
-    "target": "2026-12-02",
-    "lagDays": 0,
-    "added": 0,
-    "checks": [
-      {
-        "day": "2026-12-02",
-        "state": "verified",
-        "note": "Dati già presenti, verificati senza duplicazione"
-      }
-    ],
-    "remaining": 0,
-    "backfillCursor": "",
-    "lastSuccess": "2026-12-03T13:46:37.841Z",
-    "message": "Ultimo giorno concluso verificato; nessun duplicato."
-  },
-  {
     "at": "2026-12-03T18:25:48.516Z",
     "state": "ok",
     "lastAttempt": "2026-12-03T18:25:48.516Z",
@@ -1248,5 +1228,25 @@
     "backfillCursor": "",
     "lastSuccess": "2026-12-21T20:25:24.945Z",
     "message": "Archivio in ritardo di 1 giorno. · 1 giornata ancora non acquisita dal 25/11/2026. · 2026-12-21 (Copertura semioraria 42/48; giornata da verificare) · Lo storico valido è conservato."
+  },
+  {
+    "at": "2026-12-22T14:34:29.688Z",
+    "state": "ok",
+    "lastAttempt": "2026-12-22T14:34:29.688Z",
+    "lastValid": "2026-12-21",
+    "target": "2026-12-21",
+    "lagDays": 0,
+    "added": 1,
+    "checks": [
+      {
+        "day": "2026-12-21",
+        "state": "added",
+        "note": "Report e 48 campioni semiorari concordanti"
+      }
+    ],
+    "remaining": 0,
+    "backfillCursor": "",
+    "lastSuccess": "2026-12-22T14:34:29.688Z",
+    "message": "1 nuova giornata verificata e archiviata."
   }
 ]
