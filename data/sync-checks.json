@@ -1,30 +1,5 @@
 [
   {
-    "at": "2026-12-08T00:45:26.423Z",
-    "state": "warning",
-    "lastAttempt": "2026-12-08T00:45:26.423Z",
-    "lastValid": "2026-12-05",
-    "target": "2026-12-07",
-    "lagDays": 2,
-    "added": 0,
-    "checks": [
-      {
-        "day": "2026-12-06",
-        "state": "warning",
-        "note": "Copertura semioraria 36/48; giornata da verificare"
-      },
-      {
-        "day": "2026-12-07",
-        "state": "warning",
-        "note": "Copertura semioraria 0/48; giornata da verificare"
-      }
-    ],
-    "remaining": 2,
-    "backfillCursor": "",
-    "lastSuccess": "2026-12-06T22:53:32.735Z",
-    "message": "Archivio in ritardo di 2 giorni. · 2 giornate ancora non acquisite dal 25/11/2026. · 2026-12-06 (Copertura semioraria 36/48; giornata da verificare); 2026-12-07 (Copertura semioraria 0/48; giornata da verificare) · Lo storico valido è conservato."
-  },
-  {
     "at": "2026-12-08T05:22:47.259Z",
     "state": "warning",
     "lastAttempt": "2026-12-08T05:22:47.259Z",
@@ -1248,5 +1223,25 @@
     "backfillCursor": "",
     "lastSuccess": "2026-12-26T13:40:55.142Z",
     "message": "1 nuova giornata verificata e archiviata."
+  },
+  {
+    "at": "2026-12-26T16:57:38.682Z",
+    "state": "ok",
+    "lastAttempt": "2026-12-26T16:57:38.682Z",
+    "lastValid": "2026-12-25",
+    "target": "2026-12-25",
+    "lagDays": 0,
+    "added": 0,
+    "checks": [
+      {
+        "day": "2026-12-25",
+        "state": "verified",
+        "note": "Dati già presenti, verificati senza duplicazione"
+      }
+    ],
+    "remaining": 0,
+    "backfillCursor": "",
+    "lastSuccess": "2026-12-26T16:57:38.682Z",
+    "message": "Ultimo giorno concluso verificato; nessun duplicato."
   }
 ]
