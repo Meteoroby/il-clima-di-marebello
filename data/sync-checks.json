@@ -1,25 +1,5 @@
 [
   {
-    "at": "2026-12-13T06:35:22.992Z",
-    "state": "ok",
-    "lastAttempt": "2026-12-13T06:35:22.992Z",
-    "lastValid": "2026-12-12",
-    "target": "2026-12-12",
-    "lagDays": 0,
-    "added": 0,
-    "checks": [
-      {
-        "day": "2026-12-12",
-        "state": "verified",
-        "note": "Dati già presenti, verificati senza duplicazione"
-      }
-    ],
-    "remaining": 0,
-    "backfillCursor": "",
-    "lastSuccess": "2026-12-13T06:35:22.992Z",
-    "message": "Ultimo giorno concluso verificato; nessun duplicato."
-  },
-  {
     "at": "2026-12-13T22:12:27.222Z",
     "state": "ok",
     "lastAttempt": "2026-12-13T22:12:27.222Z",
@@ -1203,5 +1183,25 @@
     "backfillCursor": "",
     "lastSuccess": "2026-12-30T18:41:10.469Z",
     "message": "Ultimo giorno concluso verificato; nessun duplicato."
+  },
+  {
+    "at": "2026-12-30T23:25:17.097Z",
+    "state": "warning",
+    "lastAttempt": "2026-12-30T23:25:17.097Z",
+    "lastValid": "2026-12-29",
+    "target": "2026-12-30",
+    "lagDays": 1,
+    "added": 0,
+    "checks": [
+      {
+        "day": "2026-12-30",
+        "state": "warning",
+        "note": "Copertura semioraria 38/48; giornata da verificare"
+      }
+    ],
+    "remaining": 1,
+    "backfillCursor": "",
+    "lastSuccess": "2026-12-30T18:41:10.469Z",
+    "message": "Archivio in ritardo di 1 giorno. · 1 giornata ancora non acquisita dal 25/11/2026. · 2026-12-30 (Copertura semioraria 38/48; giornata da verificare) · Lo storico valido è conservato."
   }
 ]
