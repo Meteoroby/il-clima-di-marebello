@@ -1,25 +1,5 @@
 [
   {
-    "at": "2026-12-16T05:12:12.279Z",
-    "state": "ok",
-    "lastAttempt": "2026-12-16T05:12:12.279Z",
-    "lastValid": "2026-12-15",
-    "target": "2026-12-15",
-    "lagDays": 0,
-    "added": 0,
-    "checks": [
-      {
-        "day": "2026-12-15",
-        "state": "verified",
-        "note": "Dati già presenti, verificati senza duplicazione"
-      }
-    ],
-    "remaining": 0,
-    "backfillCursor": "",
-    "lastSuccess": "2026-12-16T05:12:12.279Z",
-    "message": "Ultimo giorno concluso verificato; nessun duplicato."
-  },
-  {
     "at": "2026-12-16T07:45:28.800Z",
     "state": "ok",
     "lastAttempt": "2026-12-16T07:45:28.800Z",
@@ -1197,6 +1177,26 @@
     "remaining": 0,
     "backfillCursor": "",
     "lastSuccess": "2027-01-01T18:59:45.043Z",
+    "message": "Ultimo giorno concluso verificato; nessun duplicato."
+  },
+  {
+    "at": "2027-01-01T22:24:59.604Z",
+    "state": "ok",
+    "lastAttempt": "2027-01-01T22:24:59.604Z",
+    "lastValid": "2026-12-31",
+    "target": "2026-12-31",
+    "lagDays": 0,
+    "added": 0,
+    "checks": [
+      {
+        "day": "2026-12-31",
+        "state": "verified",
+        "note": "Dati già presenti, verificati senza duplicazione"
+      }
+    ],
+    "remaining": 0,
+    "backfillCursor": "",
+    "lastSuccess": "2027-01-01T22:24:59.604Z",
     "message": "Ultimo giorno concluso verificato; nessun duplicato."
   }
 ]
