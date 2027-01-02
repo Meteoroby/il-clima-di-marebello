@@ -68,22 +68,22 @@
   },
   "sync": {
     "state": "ok",
-    "lastAttempt": "2027-01-02T13:44:20.558Z",
+    "lastAttempt": "2027-01-02T14:00:25.120Z",
     "lastValid": "2027-01-01",
     "target": "2027-01-01",
     "lagDays": 0,
-    "added": 1,
+    "added": 0,
     "checks": [
       {
         "day": "2027-01-01",
-        "state": "added",
-        "note": "Report e 48 campioni semiorari concordanti"
+        "state": "verified",
+        "note": "Dati già presenti, verificati senza duplicazione"
       }
     ],
     "remaining": 0,
     "backfillCursor": "",
-    "lastSuccess": "2027-01-02T13:44:20.558Z",
-    "message": "1 nuova giornata verificata e archiviata."
+    "lastSuccess": "2027-01-02T14:00:25.120Z",
+    "message": "Ultimo giorno concluso verificato; nessun duplicato."
   },
   "release": "V1.0.3"
 }
